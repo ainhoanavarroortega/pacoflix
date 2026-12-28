@@ -17,19 +17,7 @@ alter table pacoflix_gifts.envelopes enable row level security;
 revoke all on pacoflix_gifts.envelopes from public, anon, authenticated;
 create index envelopes_recipient_created_idx on pacoflix_gifts.envelopes (recipient, created_at desc);
 
-create function pacoflix_gifts.recipients()
-returns table (id uuid, username text)
-language sql stable security definer set search_path = ''
-as $$
-  select profile.id, profile.username::text
-  from public.profiles profile
-  where profile.role = 'user' and exists (
-    select 1 from public.profiles admin where admin.id = auth.uid() and admin.role = 'admin'
-  )
-  order by profile.username, profile.id;
-$$;
-
-create function pacoflix_gifts.send(recipient_id uuid, personal_message text)
+create function pacoflix_gifts.send(personal_message text)
 returns uuid
 language plpgsql security definer set search_path = ''
 as $$
@@ -43,13 +31,9 @@ begin
   end if;
 
   insert into pacoflix_gifts.envelopes (recipient, sender, message)
-  select id, auth.uid(), btrim(personal_message)
-  from public.profiles where id = recipient_id and role = 'user'
+  values (auth.uid(), auth.uid(), btrim(personal_message))
   returning id into new_envelope_id;
 
-  if new_envelope_id is null then
-    raise exception 'Invalid gift recipient' using errcode = '22023';
-  end if;
   return new_envelope_id;
 end;
 $$;
@@ -61,6 +45,7 @@ as $$
   select envelope.id, envelope.created_at, envelope.opened_at
   from pacoflix_gifts.envelopes envelope
   where envelope.recipient = auth.uid()
+    and exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
   order by envelope.created_at desc, envelope.id;
 $$;
 
@@ -69,6 +54,10 @@ returns table (opened_at timestamptz, message text)
 language plpgsql security definer set search_path = ''
 as $$
 begin
+  if not exists (select 1 from public.profiles where id = auth.uid() and role = 'admin') then
+    return;
+  end if;
+
   -- PostgreSQL rechecks the predicate after waiting for a competing update.
   update pacoflix_gifts.envelopes envelope
   set opened_at = clock_timestamp()
@@ -84,15 +73,10 @@ begin
 end;
 $$;
 
-create function public.gift_envelope_recipients()
-returns table (id uuid, username text)
-language sql stable security invoker set search_path = ''
-as $$ select * from pacoflix_gifts.recipients(); $$;
-
-create function public.send_gift_envelope(recipient_id uuid, personal_message text)
+create function public.send_gift_envelope(personal_message text)
 returns uuid
 language sql security invoker set search_path = ''
-as $$ select pacoflix_gifts.send(recipient_id, personal_message); $$;
+as $$ select pacoflix_gifts.send(personal_message); $$;
 
 create function public.gift_envelope_inbox()
 returns table (id uuid, created_at timestamptz, opened_at timestamptz)
@@ -106,9 +90,9 @@ as $$ select * from pacoflix_gifts.open(envelope_id); $$;
 
 revoke all on all functions in schema pacoflix_gifts from public, anon, authenticated;
 grant execute on all functions in schema pacoflix_gifts to authenticated;
-revoke all on function public.gift_envelope_recipients(), public.send_gift_envelope(uuid, text),
+revoke all on function public.send_gift_envelope(text),
   public.gift_envelope_inbox(), public.open_gift_envelope(uuid) from public, anon, authenticated;
-grant execute on function public.gift_envelope_recipients(), public.send_gift_envelope(uuid, text),
+grant execute on function public.send_gift_envelope(text),
   public.gift_envelope_inbox(), public.open_gift_envelope(uuid) to authenticated;
 
 commit;

@@ -3,7 +3,7 @@ set -euo pipefail
 
 psql -X -v ON_ERROR_STOP=1 -f tests/db/gift-envelopes.sql
 envelope_id=$(psql -XAt -c 'select id from pacoflix_gifts.envelopes')
-recipient='00000000-0000-0000-0000-000000000002'
+recipient='00000000-0000-0000-0000-000000000001'
 output_dir=$(mktemp -d)
 trap 'rm -f -- "$output_dir/first" "$output_dir/second"; rmdir -- "$output_dir"' EXIT
 

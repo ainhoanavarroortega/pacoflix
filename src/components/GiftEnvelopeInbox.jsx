@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { giftEnvelopes } from '../services/giftEnvelopes.js'
 
-export function GiftEnvelopeInbox() {
+export function GiftEnvelopeInbox({ revision }) {
   const [envelopes, setEnvelopes] = useState([])
   const [messages, setMessages] = useState({})
   const [loading, setLoading] = useState(true)
@@ -22,7 +22,7 @@ export function GiftEnvelopeInbox() {
     const controller = new AbortController()
     refresh(controller.signal)
     return () => controller.abort()
-  }, [refresh])
+  }, [refresh, revision])
 
   async function open(id) {
     if (openingId) return

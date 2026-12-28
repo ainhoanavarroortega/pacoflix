@@ -1,10 +1,10 @@
-# Prueba de sobres
+# Prueba de sobres para administración
 
-El flujo está disponible solo en el servidor local de Vite cuando se configura `VITE_ENABLE_GIFT_ENVELOPES=true`. Para probarlo con dos cuentas, configura una instancia de Supabase de prueba con la tabla `public.profiles` y perfiles con roles `admin` y `user`. Usa su URL y clave publicable en `.env.local`.
+El flujo de prueba aparece dentro de Administración. Solo tu cuenta administradora puede enviarse sobres y abrir los suyos, incluso si hay otras cuentas administradoras.
 
-1. Ejecuta `supabase/review/gift_envelopes.sql` únicamente en la base de prueba.
-2. Inicia Vite con `npm run dev`. En una sesión de administración, abre **Administración** desde el móvil y envía un sobre a un perfil de prueba.
-3. En otro navegador con el perfil destinatario, entra en **Mis sobres** y pulsa **Abrir sobre**. Tras recargar, **Ver mensaje** recupera el mensaje de la misma apertura.
-4. Si necesitas comprobar el permiso de destinatario, repite el paso anterior con un perfil distinto y verifica que su bandeja no contiene el sobre.
+1. Usa una instancia de Supabase de prueba con la tabla `public.profiles` y un perfil con rol `admin`. Configura su URL y clave publicable en `.env.local` y añade `VITE_ENABLE_GIFT_ENVELOPES=true`.
+2. Ejecuta `supabase/review/gift_envelopes.sql` únicamente en la base de prueba. El script parte de una base sin la versión anterior de sobres.
+3. Ejecuta `npm run dev` y entra con tu cuenta administradora. Abre **Administración**, escribe un mensaje y pulsa **Enviarme el sobre**.
+4. En **Mis sobres**, pulsa **Abrir sobre**. Tras recargar, **Ver mensaje** recupera el mensaje de la misma apertura.
 
-Actions prueba el SQL en PostgreSQL desechable con perfiles ficticios. El script de revisión se convertirá en una migración cuando se prepare la salida del sistema completo.
+Actions prueba el SQL en PostgreSQL desechable y comprueba el aislamiento entre cuentas y las aperturas simultáneas. El sistema permanece fuera de la web publicada mientras esté en revisión.
