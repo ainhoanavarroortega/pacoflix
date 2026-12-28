@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+psql -X -v ON_ERROR_STOP=1 -f tests/db/gift-envelopes.sql
+envelope_id=$(psql -XAt -c 'select id from pacoflix_gifts.envelopes')
+recipient='00000000-0000-0000-0000-000000000002'
+output_dir=$(mktemp -d)
+trap 'rm -f -- "$output_dir/first" "$output_dir/second"; rmdir -- "$output_dir"' EXIT
+
+open_envelope() {
+  psql -XAtq -v ON_ERROR_STOP=1 <<SQL
+begin;
+set local role authenticated;
+set local request.jwt.claim.sub = '$recipient';
+select opened_at, message from public.open_gift_envelope('$envelope_id');
+do \$\$ begin perform pg_sleep($1); end \$\$;
+commit;
+SQL
+}
+
+open_envelope 1 > "$output_dir/first" &
+first_connection=$!
+open_envelope 1 > "$output_dir/second" &
+second_connection=$!
+wait "$first_connection"
+wait "$second_connection"
+
+grep -q '|Mensaje de prueba$' "$output_dir/first"
+cmp "$output_dir/first" "$output_dir/second"
+psql -XAtq -v ON_ERROR_STOP=1 -c "select opened_at, message from pacoflix_gifts.envelopes where id = '$envelope_id'" | cmp "$output_dir/first" -
