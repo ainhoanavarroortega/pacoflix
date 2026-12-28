@@ -15,18 +15,23 @@ set role authenticated;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 do $$
 begin
-  perform public.send_gift_envelope('Mensaje de prueba');
+  if (select count(*) from public.gift_envelope_recipients()) <> 3
+     or not exists (select from public.gift_envelope_recipients() where is_self and id = '00000000-0000-0000-0000-000000000001') then
+    raise exception 'El selector no incluye todos los perfiles y el propio';
+  end if;
+  perform public.send_gift_envelope('00000000-0000-0000-0000-000000000001', 'Mensaje de prueba');
+  perform public.send_gift_envelope('00000000-0000-0000-0000-000000000002', 'Sobre reservado');
 end;
 $$;
 
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
 do $$
 begin
-  if exists (select from public.gift_envelope_inbox()) then
+  if exists (select from public.gift_envelope_inbox()) or exists (select from public.gift_envelope_recipients()) then
     raise exception 'Se mostraron datos de otra cuenta';
   end if;
   begin
-    perform public.send_gift_envelope('Sin permisos');
+    perform public.send_gift_envelope('00000000-0000-0000-0000-000000000001', 'Sin permisos');
     raise exception 'Un usuario pudo enviar un sobre';
   exception when insufficient_privilege then null;
   end;
@@ -39,12 +44,15 @@ end;
 $$;
 
 reset role;
-select id as envelope_id from pacoflix_gifts.envelopes \gset
+select id as envelope_id from pacoflix_gifts.envelopes where recipient = '00000000-0000-0000-0000-000000000001' \gset
+select id as hidden_id from pacoflix_gifts.envelopes where recipient = '00000000-0000-0000-0000-000000000002' \gset
 set role authenticated;
 select set_config('test.envelope_id', :'envelope_id', false);
+select set_config('test.hidden_id', :'hidden_id', false);
 do $$
 begin
-  if exists (select from public.open_gift_envelope(current_setting('test.envelope_id')::uuid)) then
+  if exists (select from public.open_gift_envelope(current_setting('test.envelope_id')::uuid))
+     or exists (select from public.open_gift_envelope(current_setting('test.hidden_id')::uuid)) then
     raise exception 'Una cuenta de usuario pudo abrir el sobre';
   end if;
 

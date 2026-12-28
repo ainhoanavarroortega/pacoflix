@@ -1,10 +1,7 @@
 # Prueba de sobres para administración
 
-El flujo de prueba aparece dentro de Administración. Solo tu cuenta administradora puede enviarse sobres y abrir los suyos, incluso si hay otras cuentas administradoras.
+En **Administración**, abre **Enviar sobre**, busca tu nombre, selecciona el perfil marcado como **(tú)** y escribe un mensaje. Después abre el sobre desde **Mis sobres**. Al recargar, **Ver mensaje** recupera el mensaje de la misma apertura.
 
-1. Usa una instancia de Supabase de prueba con la tabla `public.profiles` y un perfil con rol `admin`. Configura su URL y clave publicable en `.env.local` y añade `VITE_ENABLE_GIFT_ENVELOPES=true`.
-2. Ejecuta `supabase/review/gift_envelopes.sql` únicamente en la base de prueba. El script parte de una base sin la versión anterior de sobres.
-3. Ejecuta `npm run dev` y entra con tu cuenta administradora. Abre **Administración**, escribe un mensaje y pulsa **Enviarme el sobre**.
-4. En **Mis sobres**, pulsa **Abrir sobre**. Tras recargar, **Ver mensaje** recupera el mensaje de la misma apertura.
+El selector incluye todos los perfiles. Durante esta etapa, solo las cuentas con rol `admin` pueden acceder a la bandeja y solo al abrir sus propios sobres. Los sobres destinados a usuarios normales quedan pendientes sin mostrarse.
 
-Actions prueba el SQL en PostgreSQL desechable y comprueba el aislamiento entre cuentas y las aperturas simultáneas. El sistema permanece fuera de la web publicada mientras esté en revisión.
+Actions prueba el SQL en PostgreSQL desechable y comprueba el buscador de destinatarios, los permisos del servidor y las aperturas simultáneas. Para una prueba local aislada, aplica `gift_envelopes.sql` a una base de prueba limpia que tenga `public.profiles` y configura su URL y clave publicable en `.env.local`.
