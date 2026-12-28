@@ -10,6 +10,9 @@ insert into public.profiles values
   ('00000000-0000-0000-0000-000000000002', 'Paco de prueba', 'user'),
   ('00000000-0000-0000-0000-000000000003', 'Otra administradora', 'admin');
 \ir ../../supabase/review/gift_envelopes.sql
+insert into pacoflix_gifts.envelopes (recipient, sender, message, opened_at)
+values ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', 'Mensaje anterior', now());
+\ir ../../supabase/review/gift_envelope_cards.sql
 
 set role authenticated;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
@@ -44,21 +47,23 @@ end;
 $$;
 
 reset role;
-select id as envelope_id from pacoflix_gifts.envelopes where recipient = '00000000-0000-0000-0000-000000000001' \gset
+select id as envelope_id from pacoflix_gifts.envelopes where message = 'Mensaje de prueba' \gset
+select id as legacy_id from pacoflix_gifts.envelopes where message = 'Mensaje anterior' \gset
 select id as hidden_id from pacoflix_gifts.envelopes where recipient = '00000000-0000-0000-0000-000000000002' \gset
 set role authenticated;
 select set_config('test.envelope_id', :'envelope_id', false);
 select set_config('test.hidden_id', :'hidden_id', false);
+select set_config('test.legacy_id', :'legacy_id', false);
 do $$
 begin
-  if exists (select from public.open_gift_envelope(current_setting('test.envelope_id')::uuid))
-     or exists (select from public.open_gift_envelope(current_setting('test.hidden_id')::uuid)) then
+  if exists (select from public.open_gift_envelope_with_card(current_setting('test.envelope_id')::uuid))
+     or exists (select from public.open_gift_envelope_with_card(current_setting('test.hidden_id')::uuid)) then
     raise exception 'Una cuenta de usuario pudo abrir el sobre';
   end if;
 
   perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000003', true);
   if exists (select from public.gift_envelope_inbox())
-     or exists (select from public.open_gift_envelope(current_setting('test.envelope_id')::uuid)) then
+     or exists (select from public.open_gift_envelope_with_card(current_setting('test.envelope_id')::uuid)) then
     raise exception 'Otra administradora pudo acceder al sobre';
   end if;
 end;
@@ -70,6 +75,12 @@ begin
   if (select count(*) from public.gift_envelope_inbox() where opened_at is null) <> 1 then
     raise exception 'El destinatario no recibió el sobre pendiente';
   end if;
+  if not exists (
+    select from public.open_gift_envelope_with_card(current_setting('test.legacy_id')::uuid)
+    where message = 'Mensaje anterior' and card_code is null
+  ) then
+    raise exception 'No se conservó el mensaje anterior a la entrega de cromos';
+  end if;
 end;
 $$;
 
@@ -77,8 +88,8 @@ reset role;
 set role anon;
 do $$
 begin
-  perform public.gift_envelope_inbox();
-  raise exception 'Un visitante anónimo pudo llamar al buzón';
+  perform public.open_gift_envelope_with_card(current_setting('test.envelope_id')::uuid);
+  raise exception 'Un visitante anónimo pudo llamar a la apertura';
 exception when insufficient_privilege then null;
 end;
 $$;

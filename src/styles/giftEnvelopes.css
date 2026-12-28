@@ -1,0 +1,186 @@
+.pf-home-nav {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: .35rem;
+}
+
+.pf-home-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.pf-gifts-page {
+  min-height: 85vh;
+  background: radial-gradient(ellipse at 70% 0, #301318, transparent 38rem), #101014;
+  padding: clamp(2rem, 6vw, 5rem) 1rem 6rem;
+}
+
+.pf-gifts-container {
+  width: min(100%, 56rem);
+  margin-inline: auto;
+}
+
+.pf-gifts-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.65rem;
+}
+
+.pf-gifts-page h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 850;
+  letter-spacing: -.05em;
+}
+
+.pf-gifts-heading p {
+  margin: .35rem 0 0;
+  color: #d3bfc4;
+}
+
+.pf-gift-list, .pf-gift-empty, .pf-envelope-form, .pf-gift-reveal {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid #ffffff24;
+  border-radius: 1rem;
+  background: #19171d;
+}
+
+.pf-gift-list h2, .pf-gift-message h2, .pf-gift-message h3 {
+  font-size: 1.15rem;
+}
+
+.pf-gift-list li, .pf-gift-list-details {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.pf-gift-list li {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: .85rem 0;
+}
+
+.pf-gift-list li + li {
+  border-top: 1px solid #ffffff24;
+}
+
+.pf-gift-list-details .bi {
+  color: #ff828c;
+  font-size: 1.2rem;
+}
+
+.pf-gifts-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin-bottom: .75rem;
+  color: #ffc0c6;
+}
+
+.pf-envelope-form {
+  max-width: 38rem;
+}
+
+.pf-envelope-form h1 {
+  margin-bottom: 1.25rem;
+}
+
+.pf-gift-reveal {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  scroll-margin-top: 7rem;
+}
+
+.pf-gift-message {
+  min-width: 0;
+}
+
+.pf-gift-message:only-child {
+  grid-column: 1 / -1;
+}
+
+.pf-gift-message p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.pf-gift-card {
+  position: relative;
+  display: grid;
+  width: min(100%, 12rem);
+  aspect-ratio: 3 / 4;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  overflow: hidden;
+  padding: 1rem .5rem;
+  border: 1px solid #ffffff92;
+  border-radius: .9rem;
+  background: radial-gradient(circle at 50% 43%, var(--card-glow), transparent 58%),
+    repeating-radial-gradient(circle at 50% 43%, transparent 0 18px, #ffffff24 19px 20px),
+    var(--card-base);
+  box-shadow: inset 0 0 0 4px #ffffff18, 0 8px 20px #0006;
+  color: #fff;
+  text-shadow: 0 1px 5px #0009;
+}
+
+.pf-gift-card--orbita { --card-base: #1a1740; --card-glow: #6949a0; }
+.pf-gift-card--marea { --card-base: #092c3c; --card-glow: #197a80; }
+.pf-gift-card--relampago { --card-base: #442014; --card-glow: #b14c2b; }
+.pf-gift-card--eclipse { --card-base: #34132b; --card-glow: #9c3c70; }
+.pf-gift-card .bi { font-size: clamp(2.5rem, 10vw, 4.5rem); }
+.pf-gift-card h2 { margin: 0; font-size: 1.3rem; }
+.pf-gift-card-series { letter-spacing: .16em; font-weight: 800; font-size: .73rem; }
+
+.pf-gift-tear {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-gift-reveal.is-new .pf-gift-card {
+    animation: pf-card-reveal .6s .45s cubic-bezier(.18, .8, .38, 1.2) both;
+  }
+
+  .pf-gift-reveal.is-new .pf-gift-tear {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 2rem;
+    left: 1.75rem;
+    width: min(12rem, 60%);
+    aspect-ratio: 3 / 4;
+    z-index: 1;
+    color: #ffa5ab;
+    font-size: 4.5rem;
+    pointer-events: none;
+    animation: pf-envelope-open .68s ease-in both;
+  }
+}
+
+@keyframes pf-card-reveal {
+  from { opacity: 0; transform: translateY(1.25rem) rotateY(-70deg) scale(.8); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pf-envelope-open {
+  0%, 30% { opacity: 1; transform: rotate(-7deg) scale(.8); }
+  60% { opacity: 1; transform: rotate(7deg) scale(1.05); }
+  100% { opacity: 0; transform: translateY(-2rem) scale(1.3); }
+}
+
+@media (max-width: 575px) {
+  .pf-home-nav { width: 100%; gap: 1rem; }
+  .pf-gift-reveal { grid-template-columns: 1fr; justify-items: start; }
+  .pf-gift-list li .btn { flex: 1 0 100%; }
+}

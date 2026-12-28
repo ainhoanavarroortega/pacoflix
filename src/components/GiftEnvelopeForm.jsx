@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { giftEnvelopes } from '../services/giftEnvelopes.js'
 
-export function GiftEnvelopeForm({ onSent }) {
+export function GiftEnvelopeForm() {
   const [recipients, setRecipients] = useState([])
   const [recipient, setRecipient] = useState('')
   const [search, setSearch] = useState('')
@@ -42,11 +42,10 @@ export function GiftEnvelopeForm({ onSent }) {
     }
     setMessage('')
     setNotice('Sobre enviado.')
-    onSent()
   }
 
-  return <section className="container py-4" aria-labelledby="gift-send-title">
-    <h2 id="gift-send-title">Enviar sobre</h2>
+  return <section className="pf-envelope-form" aria-labelledby="gift-send-title">
+    <h1 id="gift-send-title">Enviar sobre</h1>
     <form className="d-grid gap-2" onSubmit={send}>
       <label htmlFor="gift-search">Buscar destinatario</label>
       <input className="form-control" id="gift-search" type="search" value={search} disabled={loading || sending || !!recipientError} onChange={event => {

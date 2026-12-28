@@ -7,5 +7,5 @@ export const giftEnvelopes = {
     personal_message: message,
   }),
   inbox: () => supabase.rpc('gift_envelope_inbox'),
-  open: envelopeId => supabase.rpc('open_gift_envelope', { envelope_id: envelopeId }),
+  open: envelopeId => supabase.rpc('open_gift_envelope_with_card', { envelope_id: envelopeId }),
 }

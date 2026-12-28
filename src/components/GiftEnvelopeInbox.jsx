@@ -1,9 +1,39 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { giftEnvelopes } from '../services/giftEnvelopes.js'
 
-export function GiftEnvelopeInbox({ revision }) {
+const cards = {
+  orbita: { name: 'Órbita', icon: 'globe2' },
+  marea: { name: 'Marea', icon: 'water' },
+  relampago: { name: 'Relámpago', icon: 'lightning-charge-fill' },
+  eclipse: { name: 'Eclipse', icon: 'moon-stars-fill' },
+}
+
+function EnvelopeReceipt({ receipt }) {
+  const card = cards[receipt.card_code]
+  const reveal = useRef(null)
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    reveal.current?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest' })
+  }, [])
+
+  return <section ref={reveal} className={receipt.animate ? 'pf-gift-reveal is-new' : 'pf-gift-reveal'} aria-labelledby="gift-receipt-title">
+    {receipt.animate && card && <span className="pf-gift-tear" aria-hidden="true"><i className="bi bi-envelope-paper-fill" /></span>}
+    {card && <div className={`pf-gift-card pf-gift-card--${receipt.card_code}`}>
+      <span className="pf-gift-card-series">PACOFLIX</span>
+      <i className={`bi bi-${card.icon}`} aria-hidden="true" />
+      <h2 id="gift-receipt-title">{card.name}</h2>
+    </div>}
+    <div className="pf-gift-message">
+      {card ? <h3>Mensaje personal</h3> : <h2 id="gift-receipt-title">Mensaje personal</h2>}
+      <p>{receipt.message}</p>
+    </div>
+  </section>
+}
+
+export function GiftEnvelopeInbox() {
   const [envelopes, setEnvelopes] = useState([])
-  const [messages, setMessages] = useState({})
+  const [receipt, setReceipt] = useState(null)
   const [loading, setLoading] = useState(true)
   const [openingId, setOpeningId] = useState(null)
   const [error, setError] = useState('')
@@ -22,40 +52,62 @@ export function GiftEnvelopeInbox({ revision }) {
     const controller = new AbortController()
     refresh(controller.signal)
     return () => controller.abort()
-  }, [refresh, revision])
+  }, [refresh])
 
-  async function open(id) {
+  async function open(envelope) {
     if (openingId) return
-    setOpeningId(id)
+    setOpeningId(envelope.id)
     setError('')
-    const { data, error } = await giftEnvelopes.open(id).single()
+    const { data, error } = await giftEnvelopes.open(envelope.id).single()
     setOpeningId(null)
     if (error) {
-      setError('No se pudo recuperar el mensaje. Puedes reintentarlo.')
+      setError('No se pudo recuperar el sobre. Puedes reintentarlo.')
       return
     }
-    setMessages(current => ({ ...current, [id]: data.message }))
-    setEnvelopes(current => current.map(envelope => envelope.id === id
-      ? { ...envelope, opened_at: data.opened_at }
-      : envelope))
+    setReceipt({ ...data, id: envelope.id, animate: !envelope.opened_at })
+    setEnvelopes(current => current.map(item => item.id === envelope.id
+      ? { ...item, opened_at: data.opened_at }
+      : item))
   }
 
-  return <section className="container py-4" aria-labelledby="gift-inbox-title">
-    <div className="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
-      <h2 id="gift-inbox-title" className="mb-0">Mis sobres</h2>
-      <button className="btn btn-outline-light" disabled={loading || !!openingId} onClick={() => refresh(new AbortController().signal)}>Actualizar</button>
+  const pending = envelopes.filter(envelope => !envelope.opened_at)
+  const opened = envelopes.filter(envelope => envelope.opened_at)
+
+  function list(items, title) {
+    return <section className="pf-gift-list">
+      <h2>{title}</h2>
+      <ul className="list-unstyled mb-0">
+        {items.map(envelope => <li key={envelope.id}>
+          <div className="pf-gift-list-details">
+            <i className={envelope.opened_at ? 'bi bi-envelope-open' : 'bi bi-envelope-fill'} aria-hidden="true" />
+            <span>Recibido el {new Date(envelope.created_at).toLocaleDateString('es-ES')}</span>
+          </div>
+          <button className={envelope.opened_at ? 'btn btn-outline-light' : 'btn btn-danger'} disabled={loading || !!openingId} onClick={() => open(envelope)}>
+            {openingId === envelope.id ? 'Cargando…' : envelope.opened_at ? 'Ver contenido' : 'Abrir sobre'}
+          </button>
+        </li>)}
+      </ul>
+    </section>
+  }
+
+  return <>
+    <div className="pf-gifts-heading">
+      <div>
+        <h1>Mis sobres</h1>
+        {!loading && !error && <p>{pending.length === 1 ? '1 sobre por abrir' : `${pending.length} sobres por abrir`}</p>}
+      </div>
+      <a className="btn btn-danger" href="#/sobres/enviar"><i className="bi bi-send me-2" aria-hidden="true" />Enviar sobre</a>
     </div>
     {loading && <p role="status">Cargando sobres…</p>}
-    {error && <p role="alert">{error}</p>}
-    {!loading && !error && !envelopes.length && <p>Todavía no tienes sobres.</p>}
-    <ul className="list-unstyled d-grid gap-3">
-      {envelopes.map(envelope => <li key={envelope.id} className="border rounded p-3">
-        <p>Sobre recibido el {new Date(envelope.created_at).toLocaleDateString('es-ES')}</p>
-        {messages[envelope.id] ? <p className="mb-0 text-break" style={{ whiteSpace: 'pre-wrap' }}>{messages[envelope.id]}</p>
-          : <button className="btn btn-danger" disabled={loading || !!openingId} onClick={() => open(envelope.id)}>
-            {openingId === envelope.id ? 'Cargando…' : envelope.opened_at ? 'Ver mensaje' : 'Abrir sobre'}
-          </button>}
-      </li>)}
-    </ul>
-  </section>
+    {error && <div className="d-flex flex-wrap gap-2 align-items-center mb-3">
+      <span role="alert">{error}</span>
+      <button className="btn btn-outline-light" onClick={() => refresh(new AbortController().signal)}>Actualizar bandeja</button>
+    </div>}
+    <div aria-live="polite">
+      {receipt && <EnvelopeReceipt key={`${receipt.id}:${receipt.animate}`} receipt={receipt} />}
+    </div>
+    {!loading && !error && !pending.length && <p className="pf-gift-empty">No tienes sobres pendientes.</p>}
+    {!!pending.length && list(pending, 'Por abrir')}
+    {!!opened.length && list(opened, 'Ya abiertos')}
+  </>
 }
