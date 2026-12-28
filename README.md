@@ -8,14 +8,19 @@ PACOFLIX reúne sus temporadas y capítulos en un catálogo propio. Diseñé dos
 
 La demo incluye una serie de ciencia ficción ficticia y un clip de muestra. No necesitas cuenta, instalar programas ni usar la terminal.
 
-1. [Descarga la versión de revisión en ZIP](https://github.com/ainhoanavarroortega/pacoflix/archive/refs/heads/revision/app-privada.zip).
-2. Descomprime el ZIP. En Windows, haz clic derecho sobre el archivo y elige **Extraer todo**.
-3. En la carpeta extraída, abre **demo** y haz doble clic en **index.html**. Puede aparecer como **index** con el icono del navegador.
-4. Pulsa **Explorar catálogo**, abre una temporada y elige un capítulo. Pulsa ▶ en el reproductor para ver el clip.
-5. Pulsa **Marcar como visto** para ver cómo cambia el progreso de la temporada. Vuelve al inicio y usa **Continuar viendo** para retomar el capítulo.
-6. Si quieres probar la otra parte del proyecto, abre **Administración**. Crea una temporada, selecciónala en el formulario de capítulos y guarda un capítulo de prueba. Puedes borrar tus cambios con **Restablecer demo**.
+[**Abrir la demo de PACOFLIX**](https://ainhoanavarroortega.github.io/pacoflix/demo/)
+
+![Pantalla de inicio de la demo de PACOFLIX](docs/demo-inicio.png)
+
+1. Pulsa **Explorar catálogo**, abre una temporada y elige un capítulo.
+2. Pulsa ▶ en el reproductor para ver el clip.
+3. Pulsa **Marcar como visto** para ver cómo cambia el progreso. Desde el inicio, **Continuar viendo** te lleva al último capítulo seleccionado.
+4. Si quieres probar el panel, abre **Administración**, crea una temporada y añade un capítulo. Puedes deshacer los cambios con **Restablecer demo**.
+
 
 Los cambios de la demo se guardan en tu navegador y no afectan al catálogo privado.
+
+![Catálogo ficticio de la demo](docs/demo-catalogo.png)
 
 ## Qué construí
 
