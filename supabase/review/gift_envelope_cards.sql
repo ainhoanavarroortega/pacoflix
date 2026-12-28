@@ -2,8 +2,10 @@ begin;
 
 alter table pacoflix_gifts.envelopes
   add column card_code text check (
-    card_code in ('orbita', 'marea', 'relampago', 'eclipse')
-    and opened_at is not null
+    card_code is null or (
+      card_code in ('orbita', 'marea', 'relampago', 'eclipse')
+      and opened_at is not null
+    )
   );
 
 create function pacoflix_gifts.assign_card_on_open()
