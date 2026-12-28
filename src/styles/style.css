@@ -1,0 +1,313 @@
+/* Estilos de PACOFLIX recuperados de la compilación publicada. */
+body.bg-dark{background-color:#121212!important}
+.container,header{z-index:5;position:relative}
+.header-logo{width:auto;height:38px}
+.season-cover{object-fit:cover;height:200px}
+.min-height-250{min-height:250px}
+html,body,.tarjeta-capitulo,button,a,.dropdown-item{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 0v16l4-4 3 7 3-1-3-7 5-1z' fill='%238B5A2B' stroke='%23FFD700' stroke-width='1.5'/%3E%3C/svg%3E"),auto!important}
+.login-screen{z-index:9999;color:#fff;background:#121212;flex-direction:column;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}
+.login-card{width:90%;max-width:350px}
+.tarjeta-home{transition:transform .3s,box-shadow .3s;box-shadow:0 4px 10px #00000080;background-color:#181818!important;border:1px solid #333!important}
+.tarjeta-home:hover{transform:scale(1.03);box-shadow:0 10px 20px #dc35454d;border-color:#dc3545!important}
+.border-dashed{background-color:#ffffff05!important;border:2px dashed #444!important}
+.border-dashed h4{color:#8c8c8c!important}
+.text-secondary,.text-muted,.tarjeta-capitulo p{color:#b3b3b3!important}
+.dropdown-menu{box-shadow:0 4px 15px #000c;background-color:#141414!important}
+.dropdown-item{padding:10px 20px;transition:background-color .2s,color .2s}
+.dropdown-item:hover{color:#fff!important;background-color:#e50914!important}
+.dropdown-toggle:after{vertical-align:middle;margin-left:8px}
+.episode-list{max-height:70vh;overflow-y:auto}
+.tarjeta-capitulo{color:inherit;background-color:#1f1f1f;border-radius:4px;padding:15px;transition:all .2s ease-in-out;border-left:4px solid #333!important}
+.tarjeta-capitulo:hover{background-color:#2a2a2a;transform:translate(5px);border-left-color:#dc3545!important}
+.tarjeta-capitulo.activa{background-color:#2d1518;box-shadow:0 0 10px #dc354533;border-left-color:#dc3545!important}
+.tarjeta-capitulo h3{color:#f8f9fa;margin-bottom:5px;font-size:1.1rem}
+.tarjeta-capitulo p{margin:0;font-size:.85rem}
+#lista-capitulos::-webkit-scrollbar{width:6px}
+#lista-capitulos::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
+#lista-capitulos::-webkit-scrollbar-thumb:hover{background:#555}
+.visto-atenuado{opacity:.55;transition:opacity .3s;border-left-color:#6c757d!important}
+.visto-atenuado:hover{opacity:.9}
+.tarjeta-capitulo h3 span{background:#222;border-radius:4px;padding:2px 6px;font-size:.75rem;font-weight:400}
+.custom-modal-backdrop{z-index:9999;background:#000000c7;justify-content:center;align-items:center;padding:1rem;display:flex;position:fixed;inset:0}
+.custom-modal-backdrop .modal-dialog{width:min(900px,100%);margin:0}
+@media (width<=1200px){.icono-flotante{display:none!important}
+}
+@media (width<=576px){.login-screen h1{font-size:2.5rem!important}
+header h1{font-size:1.2rem!important}
+}
+.pf-navbar{z-index:100;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#050505e0;border-bottom:1px solid #ffffff14;padding:.85rem 0;position:sticky;top:0}
+.pf-brand{color:#e50914;letter-spacing:.05em;align-items:center;gap:.75rem;font-size:1.45rem;font-weight:950;text-decoration:none;display:inline-flex}
+.pf-brand:hover{color:#ff3340}
+.pf-brand img{object-fit:contain;width:38px;height:38px}
+.pf-nav-links{align-items:center;gap:1.4rem}
+.pf-nav-links a,.pf-nav-links button{color:#ffffffb8;background:0 0;border:0;padding:0;font-size:.95rem;font-weight:700;text-decoration:none;transition:color .2s}
+.pf-nav-links a:hover,.pf-nav-links button:hover{color:#fff}
+.pf-birthday-pill{color:#fff;background:#e5091424;border:1px solid #e5091459;border-radius:999px;align-items:center;padding:.55rem .9rem;font-size:.85rem;font-weight:800;display:inline-flex}
+.pf-home{background:#050505;min-height:100vh}
+.pf-home-hero{isolation:isolate;align-items:center;min-height:calc(100vh - 72px);display:flex;position:relative;overflow:hidden}
+.pf-home-hero:before{content:"";z-index:-2;background:linear-gradient(90deg, #050505 0%, #050505f0 32%, #05050580 68%, #050505 100%), linear-gradient(0deg, #050505 0%, #05050533 45%, #050505c2 100%), var(--hero-image);filter:saturate(1.05)contrast(1.08);background-position:50%;background-size:cover;position:absolute;inset:0;transform:scale(1.05)}
+.pf-home-hero:after{content:"";z-index:-1;background:radial-gradient(circle at 20% 30%,#e509142e,#0000 24rem),radial-gradient(circle at 80% 60%,#ffc10714,#0000 28rem);position:absolute;inset:0}
+.min-vh-75{min-height:75vh}
+.pf-label{color:#e50914;letter-spacing:.18em;font-size:.85rem;font-weight:950}
+.pf-hero-title{color:#fff;letter-spacing:-.08em;text-transform:uppercase;text-wrap:balance;max-width:900px;font-size:clamp(3.8rem,9vw,8.5rem);font-weight:950;line-height:.86}
+.pf-hero-title span{color:#ffc107;letter-spacing:.08em;margin-top:.6rem;font-size:.34em;display:block}
+.pf-meta-row{flex-wrap:wrap;gap:.65rem;display:flex}
+.pf-meta-row span{color:#e5e5e5;background:#ffffff1a;border-radius:999px;padding:.45rem .75rem;font-size:.85rem;font-weight:800}
+.pf-hero-text{color:#ffffffc7;max-width:680px;font-size:1.15rem;font-weight:500;line-height:1.75}
+.pf-main-btn,.pf-secondary-btn{border:0;border-radius:.45rem;min-width:170px;padding:.85rem 1.25rem;font-size:1.05rem;font-weight:950}
+.pf-main-btn{color:#000;background:#fff}
+.pf-main-btn:hover{color:#000;background:#e5e5e5}
+.pf-secondary-btn{color:#fff;background:#6d6d6eb8}
+.pf-secondary-btn:hover{color:#fff;background:#6d6d6ef2}
+.pf-catalog-section{background:linear-gradient(#050505 0%,#0b0b0b 100%);padding:4.5rem 0 5.5rem;position:relative}
+.pf-section-title{color:#fff;letter-spacing:-.05em;text-transform:uppercase;font-size:clamp(2rem,4vw,3.4rem);font-weight:950}
+.pf-small-pill{color:#ffffffb8;background:#ffffff14;border:1px solid #ffffff24;border-radius:999px;width:fit-content;padding:.55rem .9rem;font-size:.9rem;font-weight:800}
+.pf-season-card,.pf-coming-card{background:#141414;border:1px solid #ffffff1a;border-radius:1rem;height:100%;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden;box-shadow:0 18px 50px #00000052}
+.pf-season-card:hover,.pf-coming-card:hover{border-color:#e50914a6;transform:translateY(-8px);box-shadow:0 24px 70px #e5091429}
+.pf-season-image-link{height:210px;color:inherit;display:block;position:relative;overflow:hidden}
+.pf-season-image-link img{object-fit:cover;width:100%;height:100%;transition:transform .4s}
+.pf-season-card:hover .pf-season-image-link img{transform:scale(1.08)}
+.pf-season-overlay{background:linear-gradient(#0000 30%,#000000eb 100%);position:absolute;inset:0}
+.pf-season-badge{color:#111;background:#ffffffdb;border-radius:999px;padding:.4rem .7rem;font-size:.75rem;font-weight:950;position:absolute;top:1rem;right:1rem}
+.pf-season-badge.pending{color:#111;background:#ffc107}
+.pf-season-body{padding:1.35rem}
+.pf-season-number{color:#e50914;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.35rem;font-size:.8rem;font-weight:950}
+.pf-season-body h3{color:#fff;margin-bottom:.65rem;font-size:1.5rem;font-weight:950}
+.pf-season-body p:not(.pf-season-number){color:#ffffffad;min-height:4.4rem;font-size:.95rem;line-height:1.55}
+.pf-card-button{color:#fff;background:#e50914;border-radius:.55rem;justify-content:center;align-items:center;width:100%;margin-top:.5rem;padding:.75rem 1rem;font-weight:950;text-decoration:none;transition:background .2s;display:inline-flex}
+.pf-card-button:hover{color:#fff;background:#b80710}
+.pf-coming-card{background:radial-gradient(circle at 0 0,#ffc10724,#0000 18rem),#111;border-style:dashed;flex-direction:column;justify-content:space-between;min-height:100%;padding:1.35rem;display:flex}
+.pf-card-icon{margin-bottom:1rem;font-size:2.4rem;display:block}
+.pf-coming-card h3{color:#ffc107;font-weight:950}
+.pf-coming-card p{color:#ffffffa3;line-height:1.55}
+.pf-coming-tag{color:#ffc107;background:#ffc10724;border-radius:999px;width:fit-content;padding:.45rem .75rem;font-size:.8rem;font-weight:950}
+@media (width<=768px){.pf-navbar{padding:.7rem 0}
+.pf-brand span{font-size:1.1rem}
+.pf-birthday-pill{display:none}
+.pf-home-hero{min-height:auto;padding:5rem 0 4rem}
+.min-vh-75{min-height:auto}
+.pf-hero-title{font-size:clamp(3.2rem,18vw,5rem)}
+.pf-hero-text{font-size:1rem}
+}
+.pf-modal-backdrop{z-index:500;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#000000c7;justify-content:center;align-items:center;padding:1.25rem;display:flex;position:fixed;inset:0}
+.pf-series-modal{background:#111;border:1px solid #ffffff24;border-radius:1.2rem;width:min(980px,100%);max-height:88vh;position:relative;overflow:auto;box-shadow:0 30px 100px #000000b3}
+.pf-modal-close{z-index:2;color:#fff;background:#000000b8;border:0;border-radius:999px;width:42px;height:42px;font-size:1.05rem;position:absolute;top:1rem;right:1rem}
+.pf-modal-close:hover{background:#e50914}
+.pf-modal-hero{align-items:flex-end;min-height:320px;display:flex;position:relative;overflow:hidden}
+.pf-modal-hero img{object-fit:cover;filter:brightness(.48)saturate(1.08);width:100%;height:100%;position:absolute;inset:0}
+.pf-modal-hero:after{content:"";background:linear-gradient(#0000 0%,#11111140 35%,#111 100%),linear-gradient(90deg,#111 0%,#11111180 45%,#0000 100%);position:absolute;inset:0}
+.pf-modal-hero-content{z-index:1;max-width:680px;padding:2rem;position:relative}
+.pf-modal-hero-content h2{color:#fff;letter-spacing:-.06em;margin:0 0 .75rem;font-size:clamp(2.2rem,6vw,4.6rem);font-weight:950;line-height:.95}
+.pf-modal-hero-content p{color:#ffffffb8;margin:0;font-size:1rem;line-height:1.6}
+.pf-modal-body{padding:2rem}
+.pf-modal-body h3{color:#fff;margin-bottom:1.25rem;font-size:1.5rem;font-weight:950}
+.pf-modal-season-list{gap:1rem;display:grid}
+.pf-modal-season{color:#fff;background:#ffffff0e;border:1px solid #ffffff16;border-radius:.9rem;grid-template-columns:150px 1fr auto;align-items:center;gap:1rem;padding:.85rem;text-decoration:none;transition:background .2s,transform .2s,border-color .2s;display:grid}
+.pf-modal-season:hover{color:#fff;background:#e5091424;border-color:#e5091480;transform:translate(6px)}
+.pf-modal-season img{object-fit:cover;border-radius:.65rem;width:150px;height:85px}
+.pf-modal-season span{color:#e50914;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.25rem;font-size:.78rem;font-weight:950;display:block}
+.pf-modal-season h4{margin:0 0 .3rem;font-size:1.15rem;font-weight:950}
+.pf-modal-season p{color:#ffffff9e;margin:0;font-size:.9rem;line-height:1.45}
+.pf-modal-season strong{color:#000;background:#fff;border-radius:999px;padding:.45rem .75rem;font-size:.85rem;font-weight:950}
+.pf-modal-season.is-pending strong{background:#ffc107}
+@media (width<=700px){.pf-modal-backdrop{align-items:flex-end;padding:0}
+.pf-series-modal{border-radius:1.2rem 1.2rem 0 0;max-height:92vh}
+.pf-modal-season{grid-template-columns:1fr}
+.pf-modal-season img{width:100%;height:160px}
+.pf-modal-season strong{width:fit-content}
+}
+.pf-season-navbar{z-index:120;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#050505e6;border-bottom:1px solid #ffffff14;padding:.75rem 0;position:sticky;top:0}
+.pf-season-back,.pf-season-brand{color:#fff;align-items:center;font-weight:900;text-decoration:none;display:inline-flex}
+.pf-season-back{color:#ffffffb8;transition:color .2s}
+.pf-season-back:hover{color:#fff}
+.pf-season-brand{color:#e50914;letter-spacing:.06em;gap:.7rem;font-size:1.35rem}
+.pf-season-brand img{object-fit:contain;width:34px;height:34px}
+.pf-season-dropdown{color:#fff;background:#e509141f;border:1px solid #e509148c;border-radius:999px;padding:.55rem .9rem;font-weight:900}
+.pf-season-page{isolation:isolate;background:#050505;min-height:100vh;position:relative}
+.pf-season-page:before{content:"";z-index:-2;background:linear-gradient(90deg, #050505 0%, #050505eb 38%, #050505b8 100%), linear-gradient(0deg, #050505 0%, #05050585 48%, #050505db 100%), var(--season-bg);filter:blur(14px)brightness(.55)saturate(1.1);background-position:50%;background-size:cover;position:fixed;inset:0;transform:scale(1.08)}
+.pf-season-page:after{content:"";z-index:-1;background:radial-gradient(circle at 18% 24%,#e5091426,#0000 24rem),radial-gradient(circle at 90% 16%,#ffc10714,#0000 22rem);position:fixed;inset:0}
+.pf-season-hero{padding:4rem 0 2rem}
+.pf-season-title{color:#fff;letter-spacing:-.07em;text-transform:uppercase;font-size:clamp(3rem,7vw,6.8rem);font-weight:950;line-height:.9}
+.pf-season-description{color:#ffffffbd;max-width:760px;margin-top:1rem;font-size:1.1rem;font-weight:500;line-height:1.7}
+.pf-season-stats{flex-wrap:wrap;gap:.65rem;margin-top:1.3rem;display:flex}
+.pf-season-stats span{color:#fff;background:#ffffff1a;border-radius:999px;padding:.45rem .75rem;font-size:.85rem;font-weight:900}
+.pf-season-stats span.is-warning{color:#ffc107;background:#ffc1072e}
+.pf-progress-card{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#ffffffc7;background:#141414c7;border:1px solid #ffffff1f;border-radius:1rem;padding:1.25rem;box-shadow:0 20px 70px #00000061}
+.pf-progress-card span,.pf-progress-card strong{color:#fff;font-weight:900}
+.pf-progress-track{background:#ffffff1f;border-radius:999px;height:10px;overflow:hidden}
+.pf-progress-fill{border-radius:inherit;background:linear-gradient(90deg,#e50914,#ffc107);height:100%}
+.pf-video-panel,.pf-episodes-panel{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#0f0f0fd1;border:1px solid #ffffff1c;border-radius:1.1rem;box-shadow:0 24px 80px #0000006b}
+.pf-video-panel{overflow:hidden}
+.pf-player-frame{aspect-ratio:16/9;background:#000;position:relative}
+.pf-player-frame iframe{border:0;width:100%;height:100%}
+.pf-player-empty{text-align:center;align-content:center;place-items:center;gap:.7rem;height:100%;padding:2rem;display:grid}
+.pf-player-empty i{font-size:3rem}
+.pf-player-empty h3{color:#fff;margin:0;font-weight:950}
+.pf-player-empty p{color:#ffffffad;max-width:520px;margin:0;line-height:1.6}
+.pf-player-empty.warning i{color:#ffc107}
+.pf-player-empty.danger i{color:#e50914}
+.pf-video-info{padding:1.35rem}
+.pf-video-info h2{color:#fff;letter-spacing:-.04em;margin:0;font-size:clamp(1.8rem,4vw,3rem);font-weight:950;line-height:1}
+.pf-video-synopsis{color:#ffffffb8;margin:1rem 0 0;font-size:1rem;line-height:1.7}
+.pf-quality-box{background:#ffffff14;border:1px solid #ffffff1f;border-radius:.9rem;min-width:210px;max-width:300px;height:fit-content;padding:1rem}
+.pf-quality-box strong{color:#fff;margin-bottom:.4rem;font-size:1.15rem;font-weight:950;display:block}
+.pf-quality-box span{color:#ffffffa8;font-size:.88rem;line-height:1.45;display:block}
+.pf-quality-box.is-good{background:#1987541f;border-color:#19875480}
+.pf-quality-box.is-low{background:#e509141f;border-color:#e5091473}
+.pf-quality-box.is-muted{border-color:#ffffff1f}
+.pf-next-row{border-top:1px solid #ffffff1a;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.4rem;padding-top:1.2rem;display:flex}
+.pf-next-row span{color:#e50914;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.25rem;font-size:.75rem;font-weight:950;display:block}
+.pf-next-row strong{color:#fff;font-weight:900}
+.pf-next-button{color:#000;background:#fff;border:0;border-radius:.65rem;padding:.8rem 1rem;font-weight:950}
+.pf-next-button:hover{background:#e5e5e5}
+.pf-episodes-panel{max-height:calc(100vh - 7rem);padding:1.15rem;position:sticky;top:5.8rem;overflow:hidden}
+.pf-episodes-panel h2{color:#fff;margin:0;font-weight:950}
+.pf-episode-list{gap:.7rem;max-height:calc(100vh - 15rem);padding-right:.35rem;display:grid;overflow:auto}
+.pf-episode-list::-webkit-scrollbar{width:8px}
+.pf-episode-list::-webkit-scrollbar-track{background:#ffffff0f;border-radius:999px}
+.pf-episode-list::-webkit-scrollbar-thumb{background:#ffffff38;border-radius:999px}
+.pf-episode-item{color:#fff;text-align:left;background:#ffffff0e;border:1px solid #ffffff14;border-radius:.9rem;grid-template-columns:46px 1fr 30px;align-items:center;gap:.85rem;width:100%;padding:.85rem;transition:transform .2s,background .2s,border-color .2s;display:grid}
+.pf-episode-item:hover{background:#e5091421;border-color:#e5091473;transform:translate(4px)}
+.pf-episode-item.is-active{background:#e5091433;border-color:#e50914bf}
+.pf-episode-item.is-seen:not(.is-active){opacity:.72}
+.pf-episode-item.is-missing:not(.is-active){border-style:dashed}
+.pf-episode-number{color:#fff;background:#ffffff1a;border-radius:.75rem;place-items:center;width:46px;height:46px;font-weight:950;display:grid}
+.pf-episode-content{min-width:0}
+.pf-episode-title{color:#fff;font-weight:950;line-height:1.25;display:block}
+.pf-episode-synopsis{color:#ffffff8f;margin-top:.3rem;font-size:.86rem;line-height:1.35;display:block}
+.pf-episode-tags{flex-wrap:wrap;gap:.35rem;margin-top:.55rem;display:flex}
+.pf-episode-tag{border-radius:999px;padding:.25rem .5rem;font-size:.7rem;font-weight:950}
+.pf-episode-tag.available{color:#fff;background:#ffffff1f}
+.pf-episode-tag.pending{color:#ffc107;background:#ffc10729}
+.pf-episode-tag.seen{color:#75d39b;background:#1987542e}
+.pf-episode-action{color:#ffffff9e;font-size:1.2rem}
+.pf-episode-item.is-active .pf-episode-action{color:#e50914}
+@media (width<=1199px){.pf-episodes-panel{max-height:none;position:static}
+.pf-episode-list{max-height:none}
+}
+@media (width<=768px){.pf-season-brand span{display:none}
+.pf-season-back{font-size:.9rem}
+.pf-season-dropdown{padding:.45rem .7rem;font-size:.85rem}
+.pf-season-hero{padding:3rem 0 1.5rem}
+.pf-season-title{font-size:clamp(2.8rem,16vw,4.8rem)}
+.pf-season-description{font-size:1rem}
+.pf-next-row{flex-direction:column;align-items:stretch}
+.pf-next-button{width:100%}
+.pf-episode-item{grid-template-columns:38px 1fr}
+.pf-episode-number{width:38px;height:38px}
+.pf-episode-action{display:none}
+}
+.pf-series-card{background:#141414;border:1px solid #ffffff1a;border-radius:1rem;height:100%;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden;box-shadow:0 18px 50px #00000052}
+.pf-series-card:hover{border-color:#e50914a6;transform:translateY(-8px);box-shadow:0 24px 70px #e5091429}
+.pf-series-card-image{background:#0d0d0d;border-bottom:1px solid #ffffff0f;padding:0;position:relative;overflow:hidden}
+.pf-series-card-image:after{content:"";pointer-events:none;background:linear-gradient(#0000 45%,#0000002e 70%,#00000073 100%);position:absolute;inset:0}
+.pf-series-card-image img{object-fit:contain;object-position:center;filter:contrast(1.02)saturate(1.03);width:100%;height:auto;display:block}
+.pf-series-card-body{padding:1.1rem}
+.pf-series-card-body h3{color:#fff;margin-bottom:.55rem;font-size:1.55rem;font-weight:950}
+.pf-series-card-body p:not(.pf-season-number){color:#ffffffb8;font-size:.95rem;line-height:1.5}
+.pf-series-card-tags{flex-wrap:wrap;gap:.5rem;margin-top:1rem;display:flex}
+.pf-series-card-tags span{color:#ffffffd1;background:#ffffff14;border-radius:999px;padding:.4rem .7rem;font-size:.8rem;font-weight:800}
+.pf-home-hero-pacoverso-soft{isolation:isolate;align-items:center;min-height:calc(100vh - 72px);display:flex;position:relative;overflow:hidden}
+.pf-home-hero-pacoverso-soft:before{content:"";z-index:-2;background:linear-gradient(90deg, #050505c7 0%, #0505058c 34%, #05050566 62%, #050505b8 100%), linear-gradient(0deg, #0505058c 0%, #05050526 45%, #0505057a 100%), var(--hero-image);filter:saturate(1.04)contrast(1.03);background-position:57%;background-size:cover;position:absolute;inset:0;transform:scale(1)}
+.pf-home-hero-pacoverso-soft:after{content:"";z-index:-1;background:radial-gradient(circle at 18% 24%,#e509141f,#0000 24rem),radial-gradient(circle at 80% 35%,#ffc1070f,#0000 26rem);position:absolute;inset:0}
+.pf-hero-title-soft{letter-spacing:-.06em;color:#fffffff0;text-transform:uppercase;text-shadow:0 6px 24px #00000040;max-width:820px;font-size:clamp(3.8rem,8vw,6.6rem);line-height:.92}
+.pf-hero-title-soft span{color:#ffc107f5;letter-spacing:.08em;text-shadow:0 4px 14px #0000002e;margin-top:.45rem;font-size:.28em;display:block}
+.pf-hero-text-soft{color:#ffffffdb;text-shadow:0 2px 10px #0000002e;max-width:720px;font-size:1.12rem;line-height:1.75}
+@media (width<=768px){.pf-home-hero-pacoverso-soft{min-height:auto;padding:4.5rem 0}
+.pf-hero-title-soft{font-size:clamp(3.1rem,15vw,4.8rem)}
+.pf-hero-text-soft{font-size:1rem}
+}
+.pf-auth-badge{z-index:800;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;background:#0a0a0adb;border:1px solid #ffffff24;border-radius:999px;align-items:center;gap:.75rem;max-width:calc(100vw - 2rem);padding:.65rem .75rem;font-size:.85rem;font-weight:800;display:flex;position:fixed;bottom:1rem;right:1rem;box-shadow:0 18px 50px #00000073}
+.pf-auth-badge span{align-items:center;gap:.45rem;display:inline-flex}
+.pf-auth-badge strong{color:#ff4b55;text-transform:uppercase;background:#e509142e;border-radius:999px;padding:.2rem .45rem;font-size:.72rem}
+.pf-auth-badge button{color:#fff;background:#e50914;border:0;border-radius:999px;padding:.35rem .65rem;font-size:.78rem;font-weight:900}
+.pf-auth-badge button:hover{background:#b80710}
+.pf-login-screen{z-index:9999;color:#fff;background-color:#0000;background-image:linear-gradient(90deg,#050505eb,#050505b3),linear-gradient(#05050573,#050505eb),url(/pacoflix/img/pacoverso-hero.png);background-position:50%;background-repeat:repeat,repeat,repeat;background-size:cover;background-attachment:scroll,scroll,scroll;background-origin:padding-box,padding-box,padding-box;background-clip:border-box,border-box,border-box;place-items:center;padding:1.5rem;display:grid;position:fixed;inset:0;overflow:auto}
+.pf-login-card{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:#0c0c0cdb;border:1px solid #ffffff24;border-radius:1.25rem;width:min(430px,100%);padding:2rem;box-shadow:0 30px 100px #000000a6,0 0 70px #e5091424}
+.pf-login-brand{color:#e50914;letter-spacing:.06em;align-items:center;gap:.75rem;margin-bottom:1.4rem;font-size:1.65rem;font-weight:950;display:inline-flex}
+.pf-login-brand img{object-fit:contain;width:42px;height:42px}
+.pf-login-card h1{color:#fff;letter-spacing:-.06em;text-transform:uppercase;margin:0;font-size:clamp(2.3rem,8vw,3.6rem);font-weight:950;line-height:.95}
+.pf-login-subtitle{color:#ffffffad;margin:1rem 0 1.5rem;font-size:.96rem;line-height:1.6}
+.pf-login-form{gap:1rem;display:grid}
+.pf-login-form label{gap:.45rem;display:grid}
+.pf-login-form label span{color:#ffffffc7;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;font-weight:900}
+.pf-login-form input{color:#fff;background:#0000008c;border:1px solid #ffffff24;border-radius:.75rem;outline:none;width:100%;padding:.9rem 1rem;font-weight:700;transition:border-color .2s,box-shadow .2s,background .2s}
+.pf-login-form input::placeholder{color:#ffffff47}
+.pf-login-form input:focus{background:#000000b8;border-color:#e50914cc;box-shadow:0 0 0 4px #e5091429}
+.pf-login-form button{color:#fff;background:#e50914;border:0;border-radius:.75rem;width:100%;padding:.95rem 1rem;font-size:1rem;font-weight:950;transition:transform .2s,background .2s,opacity .2s}
+.pf-login-form button:hover:not(:disabled){background:#b80710;transform:translateY(-2px)}
+.pf-login-form button:disabled{opacity:.68;cursor:wait!important}
+.pf-login-error{color:#ff6b73;text-align:center;background:#e509141f;border:1px solid #e5091459;border-radius:.7rem;margin:0;padding:.75rem;font-size:.88rem;font-weight:800}
+.pf-login-footer{color:#ffffff6b;text-align:center;margin:1.25rem 0 0;font-size:.82rem}
+@media (width<=576px){.pf-login-card{padding:1.4rem}
+.pf-login-brand{font-size:1.35rem}
+.pf-login-brand img{width:36px;height:36px}
+}
+.pf-login-card h1{font-size:clamp(2rem,7vw,3.05rem)!important;line-height:.95!important}
+.pf-login-card{width:min(410px,100%)!important;padding:1.75rem!important}
+.pf-login-subtitle{margin:.9rem 0 1.35rem!important}
+.pf-login-footer{max-width:310px!important;margin:1.15rem auto 0!important;line-height:1.45!important}
+.pf-admin-link{color:#ffc107!important;font-weight:950!important}
+.pf-admin-link:before{content:"⚙️";margin-right:.35rem}
+.pf-admin-link:hover{color:#fff!important}
+.pf-admin-page{background:radial-gradient(circle at 0 0,#e5091429,#0000 24rem),#050505;min-height:100vh;padding-top:5rem;padding-bottom:4rem}
+.pf-admin-header{justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2rem;display:flex}
+.pf-admin-card{background:#121212eb;border:1px solid #ffffff1a;border-radius:1.25rem;height:100%;padding:1.5rem;box-shadow:0 24px 80px #00000059}
+.pf-admin-card h2{color:#fff;letter-spacing:-.04em;margin-bottom:1.25rem;font-weight:950}
+.pf-admin-form{gap:1rem;display:grid}
+.pf-admin-form label{gap:.45rem;display:grid}
+.pf-admin-form label span{color:#ffffffbf;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;font-weight:900}
+.pf-admin-form input,.pf-admin-form textarea,.pf-admin-form select{color:#fff;background:#0000008c;border:1px solid #ffffff24;border-radius:.75rem;outline:none;width:100%;padding:.85rem 1rem;font-weight:700}
+.pf-admin-form textarea{resize:vertical}
+.pf-admin-form input:focus,.pf-admin-form textarea:focus,.pf-admin-form select:focus{border-color:#e50914d9;box-shadow:0 0 0 4px #e5091424}
+.pf-admin-form button{color:#fff;background:#e50914;border:0;border-radius:.75rem;padding:.95rem 1rem;font-weight:950}
+.pf-admin-form button:hover{background:#b80710}
+.pf-admin-grid-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;display:grid}
+.pf-admin-message{color:#fff;background:#ffffff14;border:1px solid #ffffff1f;border-radius:1rem;margin-bottom:1.25rem;padding:1rem;font-weight:800}
+.pf-admin-table-wrap{overflow-x:auto}
+.pf-admin-table{border-collapse:collapse;color:#fff;width:100%}
+.pf-admin-table th,.pf-admin-table td{text-align:left;border-bottom:1px solid #ffffff1a;padding:.85rem}
+.pf-admin-table th{color:#ffffff8c;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+@media (width<=768px){.pf-admin-header{flex-direction:column;align-items:flex-start}
+.pf-admin-grid-2{grid-template-columns:1fr}
+}
+.pf-admin-layout{grid-template-columns:260px minmax(0,1fr);align-items:start;gap:1.5rem;display:grid}
+.pf-admin-sidebar{background:#121212eb;border:1px solid #ffffff1a;border-radius:1.25rem;gap:.75rem;padding:1rem;display:grid;position:sticky;top:6rem}
+.pf-admin-sidebar button{color:#ffffffad;text-align:left;background:0 0;border:0;border-radius:.85rem;align-items:center;gap:.75rem;width:100%;padding:.9rem 1rem;font-weight:950;display:flex}
+.pf-admin-sidebar button:hover,.pf-admin-sidebar button.active{color:#fff;background:#e5091429}
+.pf-admin-content{gap:1.5rem;min-width:0;display:grid}
+.pf-admin-card-title{justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.25rem;display:flex}
+.pf-admin-small-btn{color:#fff;white-space:nowrap;background:#ffffff14;border:1px solid #ffffff24;border-radius:999px;padding:.55rem .9rem;font-weight:900}
+.pf-admin-small-btn:hover{background:#ffffff24}
+.pf-admin-actions{flex-wrap:wrap;gap:.5rem;display:flex}
+.pf-admin-actions button{color:#fff;background:#ffffff1a;border:0;border-radius:999px;padding:.45rem .75rem;font-size:.8rem;font-weight:900}
+.pf-admin-actions button:hover{background:#ffffff2e}
+.pf-admin-actions button.danger{color:#ff6b73;background:#e509142e}
+.pf-admin-actions button.danger:hover{color:#fff;background:#e5091452}
+.pf-admin-script-example{background:#ffffff0f;border:1px solid #ffffff1a;border-radius:1rem;gap:.55rem;padding:1rem;display:grid}
+.pf-admin-script-example strong{color:#ffc107}
+.pf-admin-script-example code{white-space:normal;color:#ffffffc7;font-size:.9rem;display:block}
+@media (width<=992px){.pf-admin-layout{grid-template-columns:1fr}
+.pf-admin-sidebar{grid-template-columns:repeat(2,minmax(0,1fr));position:static}
+}
+@media (width<=576px){.pf-admin-sidebar{grid-template-columns:1fr}
+.pf-admin-card-title{flex-direction:column}
+}
+.pf-season-dropdown-menu{background:#0e0e0efa!important;border:1px solid #ffffff24!important;border-radius:.75rem!important;min-width:190px!important;padding:.55rem!important;box-shadow:0 18px 60px #000000a6!important}
+.pf-season-dropdown-menu .dropdown-item{color:#ffffffe0!important;border-radius:.55rem!important;padding:.75rem .9rem!important;font-weight:850!important}
+.pf-season-dropdown-menu .dropdown-item:hover,.pf-season-dropdown-menu .dropdown-item:focus{color:#fff!important;background:#e5091438!important}
+.pf-custom-modal-backdrop{z-index:9998;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#000000c7;place-items:center;padding:1.5rem;display:grid;position:fixed;inset:0}
+.pf-custom-modal{background:radial-gradient(circle at 0 0,#e509141f,#0000 22rem),#121212fa;border:1px solid #ffffff1f;border-radius:1.5rem;width:min(980px,100%);max-height:90vh;padding:2rem;position:relative;overflow-y:auto;box-shadow:0 30px 110px #000000bf}
+.pf-custom-modal-close{color:#fff;background:#000c;border:0;border-radius:999px;width:44px;height:44px;font-size:2rem;line-height:1;position:absolute;top:1.2rem;right:1.2rem}
+.pf-season-modal-list{gap:1rem;display:grid}
+.pf-season-modal-item{background:#ffffff0f;border:1px solid #ffffff1a;border-radius:1rem;grid-template-columns:160px minmax(0,1fr) auto;align-items:center;gap:1rem;padding:1rem;display:grid}
+.pf-season-modal-item img{object-fit:cover;border-radius:.65rem;width:160px;height:86px}
+.pf-season-modal-item h4{color:#fff;margin:0 0 .35rem;font-weight:950}
+.pf-season-modal-item p{color:#ffffffad;margin:0}
+.pf-season-modal-button,.pf-season-modal-pending{white-space:nowrap;border-radius:999px;justify-content:center;align-items:center;padding:.7rem 1rem;font-weight:950;text-decoration:none;display:inline-flex}
+.pf-season-modal-button{color:#000;background:#fff}
+.pf-season-modal-button:hover{color:#fff;background:#e50914}
+.pf-season-modal-pending{color:#000;background:#ffc107}
+@media (width<=768px){.pf-season-modal-item{grid-template-columns:1fr}
+.pf-season-modal-item img{width:100%;height:auto}
+}
