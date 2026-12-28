@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "PACOFLIX",
+  "short_name": "PACOFLIX",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#121212",
+  "background_color": "#121212",
+  "icons": [
+    { "src": "img/pacoflix-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/pacoflix-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

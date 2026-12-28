@@ -40,6 +40,25 @@ jobs:
           npm run build
           cp -R demo dist/demo
           test -s dist/index.html
+          grep -q 'href="/pacoflix/manifest.webmanifest"' dist/index.html
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+
+          const manifest = JSON.parse(readFileSync('dist/manifest.webmanifest', 'utf8'))
+          const manifestUrl = new URL('https://example.invalid/pacoflix/manifest.webmanifest')
+          assert.equal(manifest.display, 'standalone')
+          for (const route of [manifest.id, manifest.start_url, manifest.scope]) {
+            assert.equal(new URL(route, manifestUrl).pathname, '/pacoflix/')
+          }
+          for (const size of [192, 512]) {
+            const icon = manifest.icons.find(icon => icon.sizes === `${size}x${size}`)
+            assert.ok(icon)
+            const png = readFileSync('dist/' + icon.src)
+            assert.equal(png.readUInt32BE(16), size)
+            assert.equal(png.readUInt32BE(20), size)
+          }
+          JS
           grep -q '/pacoflix/assets/' dist/index.html
           for file in index.html style.css app.js preview.mp4; do
             cmp "demo/$file" "dist/demo/$file"
