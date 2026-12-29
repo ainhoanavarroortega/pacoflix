@@ -194,7 +194,7 @@ export function RewardStudioPage({ profile }) {
             </form>
             <section className="pf-studio-panel" aria-label="Vista previa del cromo">
               <h2>Vista previa</h2>
-              <ComicPreview collection={collection} card={previewCard} rarity={rarity} file={file} />
+              <ComicPreview collection={collection} card={previewCard} rarity={rarity} file={savedCard ? null : file} />
               {!!catalog.cards.some(item => item.collection_id === collectionId) && <label className="d-block mt-3">Ver un cromo guardado
                 <select className="form-select" value={savedCard?.id || ''} onChange={event => setSavedCard(catalog.cards.find(item => item.id === event.target.value) || null)}>
                   <option value="">Vista del formulario</option>
