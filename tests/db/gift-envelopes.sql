@@ -13,6 +13,7 @@ insert into public.profiles values
 insert into pacoflix_gifts.envelopes (recipient, sender, message, opened_at)
 values ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', 'Mensaje anterior', now());
 \ir ../../supabase/review/gift_envelope_cards.sql
+\ir ../../supabase/review/rewards_foundation.sql
 
 set role authenticated;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
