@@ -14,6 +14,16 @@ insert into pacoflix_gifts.envelopes (recipient, sender, message, opened_at)
 values ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', 'Mensaje anterior', now());
 \ir ../../supabase/review/gift_envelope_cards.sql
 \ir ../../supabase/review/rewards_foundation.sql
+create schema storage;
+create table storage.buckets (
+  id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]
+);
+create table storage.objects (bucket_id text, name text);
+alter table storage.objects enable row level security;
+grant usage on schema storage, auth to anon, authenticated;
+grant select, insert on storage.objects to anon, authenticated;
+create policy mock_broad_access on storage.objects to public using (true) with check (true);
+\ir ../../supabase/review/reward_studio.sql
 
 set role authenticated;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
@@ -92,5 +102,47 @@ begin
   perform public.open_gift_envelope_with_card(current_setting('test.envelope_id')::uuid);
   raise exception 'Un visitante anónimo pudo llamar a la apertura';
 exception when insufficient_privilege then null;
+end;
+$$;
+
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+do $$
+declare
+  collection jsonb;
+  card jsonb;
+  image_key text := '00000000-0000-0000-0000-000000000001/comic.png';
+begin
+  insert into storage.objects values ('pacoflix-reward-art', image_key);
+  collection := public.reward_studio('create_collection', '{"name":"Recuerdos y fotos"}');
+  card := public.reward_studio('create_card', jsonb_build_object(
+    'collection_id', collection->>'id', 'number', 1, 'name', 'Prueba',
+    'rarity_code', 'secret', 'image_path', image_key
+  ));
+  if (card->>'hidden_until_owned')::boolean is not true
+     or jsonb_array_length(public.reward_studio('catalog')->'cards') <> 1
+     or card->>'published_at' is not null then
+    raise exception 'El cromo no quedó como borrador privado';
+  end if;
+end;
+$$;
+
+set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+do $$
+begin
+  if exists (select from storage.objects where bucket_id = 'pacoflix-reward-art') then
+    raise exception 'Una cuenta normal pudo leer una imagen del taller';
+  end if;
+  begin
+    insert into storage.objects values ('pacoflix-reward-art', 'una-foto.png');
+    raise exception 'Una cuenta normal pudo subir una imagen';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform public.reward_studio('catalog');
+    raise exception 'Una cuenta normal pudo consultar borradores';
+  exception when insufficient_privilege then null;
+  end;
 end;
 $$;

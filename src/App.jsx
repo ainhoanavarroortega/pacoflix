@@ -5,11 +5,13 @@ import { LoginScreen } from './components/LoginScreen.jsx'
 import { HomePage } from './pages/HomePage.jsx'
 import { SeasonPage } from './pages/SeasonPage.jsx'
 import { AdminPage } from './pages/AdminPage.jsx'
+import { RewardStudioPage } from './pages/RewardStudioPage.jsx'
 import { GiftEnvelopesPage } from './pages/GiftEnvelopesPage.jsx'
 
 export function getRouteFromHash() {
   const hash = window.location.hash || '#/'
   if (hash.startsWith('#/temporada/')) return {page:'season', seasonId:hash.slice('#/temporada/'.length)}
+  if (hash === '#/recompensas') return {page:'reward-studio', seasonId:null}
   if (hash === '#/sobres') return {page:'gifts', seasonId:null}
   if (hash === '#/sobres/enviar') return {page:'send-gift', seasonId:null}
   return {page:hash === '#/admin' ? 'admin' : 'home', seasonId:null}
@@ -38,7 +40,7 @@ export function App() {
   if (!session) return <LoginScreen/>
   if (error || !profile || !['admin','user'].includes(profile.role)) return <AccessMessage><p role="alert">{error || 'Acceso no autorizado.'}</p><button className="btn btn-danger me-2" onClick={logout}>Cerrar sesión</button><button className="btn btn-outline-light" onClick={()=>window.location.reload()}>Reintentar</button>{logoutError && <p role="alert">{logoutError}</p>}</AccessMessage>
   return <>
-    {route.page === 'season' ? <SeasonPage key={`${profile.id}:${route.seasonId}`} seasonId={route.seasonId}/> : route.page === 'admin' && profile.role === 'admin' ? <AdminPage/> : profile.role === 'admin' && ['gifts', 'send-gift'].includes(route.page) ? <GiftEnvelopesPage key={profile.id} profile={profile} sending={route.page === 'send-gift'}/> : <HomePage profile={profile}/>}
+    {route.page === 'season' ? <SeasonPage key={`${profile.id}:${route.seasonId}`} seasonId={route.seasonId}/> : route.page === 'admin' && profile.role === 'admin' ? <AdminPage/> : profile.role === 'admin' && ['gifts', 'send-gift'].includes(route.page) ? <GiftEnvelopesPage key={profile.id} profile={profile} sending={route.page === 'send-gift'}/> : route.page === 'reward-studio' && profile.role === 'admin' ? <RewardStudioPage key={profile.id} profile={profile}/> : <HomePage profile={profile}/>}
     <div className="pf-auth-badge"><span>{profile.username || session.user.email}{profile.role === 'admin' && <strong>admin</strong>}</span><button type="button" onClick={logout}>Salir</button>{logoutError && <span role="alert">{logoutError}</span>}</div>
   </>
 }

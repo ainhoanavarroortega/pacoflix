@@ -97,7 +97,7 @@ export function GiftEnvelopeInbox() {
         <h1>Mis sobres</h1>
         {!loading && !error && <p>{pending.length === 1 ? '1 sobre por abrir' : `${pending.length} sobres por abrir`}</p>}
       </div>
-      <a className="btn btn-danger" href="#/sobres/enviar"><i className="bi bi-send me-2" aria-hidden="true" />Enviar sobre</a>
+      <div className="d-flex flex-wrap gap-2"><a className="btn btn-outline-light" href="#/recompensas">Centro de recompensas</a><a className="btn btn-danger" href="#/sobres/enviar"><i className="bi bi-send me-2" aria-hidden="true" />Enviar sobre</a></div>
     </div>
     {loading && <p role="status">Cargando sobres…</p>}
     {error && <div className="d-flex flex-wrap gap-2 align-items-center mb-3">
