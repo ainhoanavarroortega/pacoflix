@@ -184,3 +184,24 @@
   .pf-gift-reveal { grid-template-columns: 1fr; justify-items: start; }
   .pf-gift-list li .btn { flex: 1 0 100%; }
 }
+
+.pf-gifts-container--send {
+  max-width: 38rem;
+}
+
+.pf-gifts-container--send .pf-envelope-form {
+  margin-inline: auto;
+}
+
+.pf-gift-close {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+
+.pf-gift-reveal:not(:has(.pf-gift-card)) .pf-gift-message {
+  grid-column: 1 / -1;
+}
+
+.pf-gift-reveal.is-new .pf-gift-tear {
+  top: 5rem;
+}

@@ -8,7 +8,7 @@ export function HomeHeader({ profile }) {
         <span>PACOFLIX</span>
       </a>
       <nav className="pf-nav-links pf-home-nav" aria-label="Navegación principal">
-        <a href="#/" className="d-none d-md-inline">Inicio</a>
+        <a href="#/" className="d-none d-md-inline-flex">Inicio</a>
         <a href="#/catalogo">Catálogo</a>
         {isAdmin && <a href="#/sobres">Mis sobres</a>}
         {isAdmin && <a href="#/admin" className="pf-admin-link">Admin</a>}

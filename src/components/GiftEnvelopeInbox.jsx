@@ -8,7 +8,7 @@ const cards = {
   eclipse: { name: 'Eclipse', icon: 'moon-stars-fill' },
 }
 
-function EnvelopeReceipt({ receipt }) {
+function EnvelopeReceipt({ receipt, onClose }) {
   const card = cards[receipt.card_code]
   const reveal = useRef(null)
 
@@ -18,6 +18,7 @@ function EnvelopeReceipt({ receipt }) {
   }, [])
 
   return <section ref={reveal} className={receipt.animate ? 'pf-gift-reveal is-new' : 'pf-gift-reveal'} aria-labelledby="gift-receipt-title">
+    <button type="button" className="btn btn-outline-light pf-gift-close" onClick={onClose}>Cerrar</button>
     {receipt.animate && card && <span className="pf-gift-tear" aria-hidden="true"><i className="bi bi-envelope-paper-fill" /></span>}
     {card && <div className={`pf-gift-card pf-gift-card--${receipt.card_code}`}>
       <span className="pf-gift-card-series">PACOFLIX</span>
@@ -82,8 +83,8 @@ export function GiftEnvelopeInbox() {
             <i className={envelope.opened_at ? 'bi bi-envelope-open' : 'bi bi-envelope-fill'} aria-hidden="true" />
             <span>Recibido el {new Date(envelope.created_at).toLocaleDateString('es-ES')}</span>
           </div>
-          <button className={envelope.opened_at ? 'btn btn-outline-light' : 'btn btn-danger'} disabled={loading || !!openingId} onClick={() => open(envelope)}>
-            {openingId === envelope.id ? 'Cargando…' : envelope.opened_at ? 'Ver contenido' : 'Abrir sobre'}
+          <button className={envelope.opened_at ? 'btn btn-outline-light' : 'btn btn-danger'} disabled={loading || !!openingId} onClick={() => receipt?.id === envelope.id ? setReceipt(null) : open(envelope)}>
+            {openingId === envelope.id ? 'Cargando…' : receipt?.id === envelope.id ? 'Ocultar contenido' : envelope.opened_at ? 'Ver contenido' : 'Abrir sobre'}
           </button>
         </li>)}
       </ul>
@@ -104,7 +105,7 @@ export function GiftEnvelopeInbox() {
       <button className="btn btn-outline-light" onClick={() => refresh(new AbortController().signal)}>Actualizar bandeja</button>
     </div>}
     <div aria-live="polite">
-      {receipt && <EnvelopeReceipt key={`${receipt.id}:${receipt.animate}`} receipt={receipt} />}
+      {receipt && <EnvelopeReceipt key={`${receipt.id}:${receipt.animate}`} receipt={receipt} onClose={() => setReceipt(null)} />}
     </div>
     {!loading && !error && !pending.length && <p className="pf-gift-empty">No tienes sobres pendientes.</p>}
     {!!pending.length && list(pending, 'Por abrir')}
